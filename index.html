@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>瓦斯／天然氣外洩搶救決策輔助系統 v3.2</title>
+  <title>瓦斯／天然氣外洩搶救決策輔助系統 v3.5</title>
   <style>
     /* =========================================================
        設計權杖與三種主題（預設：淺亮明色，支援深色戰術／戶外強光）
@@ -106,9 +106,6 @@
       50% { border-color: #facc15; box-shadow: 0 0 0 4px #dc2626, 0 0 32px rgba(220, 38, 38, 0.75); }
     }
 
-    /* =========================================================
-       頂部標頭列（含模式切換、版本框、計時報告即時按鈕）
-       ========================================================= */
     .app-header {
       position: sticky;
       top: 0;
@@ -328,9 +325,6 @@
       animation: flashBright 0.8s infinite;
     }
 
-    /* =========================================================
-       主容器與卡片通用元件
-       ========================================================= */
     .container {
       width: 100%;
       max-width: 540px;
@@ -397,9 +391,6 @@
     .btn-ok { background: #16a34a; border-color: #15803d; color: #ffffff; }
     .btn-purple { background: #7c3aed; border-color: #5b21b6; color: #ffffff; }
 
-    /* =========================================================
-       STEP 0：初始氣體與設備選擇入口
-       ========================================================= */
     .step0-wrap {
       width: 100%;
       max-width: 540px;
@@ -454,7 +445,6 @@
     .weight-lpg { background: #ea580c; color: #ffffff; border: 2px solid #fdba74; }
     .weight-unk { background: #6d28d9; color: #ffffff; border: 2px solid #c4b5fd; }
 
-    /* Step 0 偵檢設備選擇器 */
     .inst-picker-box {
       background: var(--surface);
       border: 2px solid var(--accent);
@@ -537,9 +527,6 @@
       color: #111827;
     }
 
-    /* =========================================================
-       XP-3110 深綠 LCD 儀表板（維持錨定截圖視覺）
-       ========================================================= */
     .xp-card-header {
       display: flex;
       justify-content: space-between;
@@ -627,7 +614,6 @@
       border: 1.5px solid #facc15;
     }
 
-    /* XP-3110 狀態配色 */
     .xp-lcd-bezel.st-yellow {
       background: linear-gradient(180deg, #3b2f06 0%, #241c03 100%);
       border-color: #facc15;
@@ -656,7 +642,6 @@
     }
     .xp-lcd-bezel.st-ol .xp-led { background: #c084fc; animation: flashBright 0.35s infinite; }
 
-    /* 輸入列 + 紫色 OL 按鈕 */
     .xp-input-ol-row {
       display: grid;
       grid-template-columns: 1fr 44%;
@@ -691,7 +676,6 @@
       animation: flashBright 0.65s infinite;
     }
 
-    /* 2×4 快捷數值按鈕 */
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -735,9 +719,6 @@
     }
     .quick-btn.q-ol { background: #6b21a8; border-color: #facc15; color: #ffffff; }
 
-    /* =========================================================
-       Honeywell BW Ultra 與 GasAlertMicro 5 模擬儀表板
-       ========================================================= */
     .bw-lcd-shell {
       border-radius: 18px;
       background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
@@ -801,64 +782,6 @@
       color: #94a3b8;
     }
 
-    .m5-lcd-shell {
-      border-radius: 18px;
-      background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
-      padding: 7px 10px 10px;
-      border: 2.5px solid #a16207;
-      margin-bottom: 12px;
-    }
-    .m5-lcd-screen {
-      border-radius: 10px;
-      background: #cbd5c0;
-      border: 2.5px solid #334155;
-      padding: 7px 10px 8px;
-      color: #0f172a;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      overflow: hidden;
-    }
-    .m5-alarm-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 900;
-      border-bottom: 2px solid #0f172a;
-      padding-bottom: 3px;
-      margin-bottom: 5px;
-    }
-    .m5-alarm-pill {
-      background: #0f172a;
-      color: #cbd5c0;
-      padding: 1px 8px;
-      border-radius: 3px;
-      font-size: 11px;
-    }
-    .m5-alarm-pill.is-alarm { background: #dc2626; color: #ffffff; animation: flashBright 0.65s infinite; }
-    .m5-top-voc {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 2px solid #0f172a;
-      padding: 2px 4px 4px;
-      margin-bottom: 5px;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    .m5-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .m5-cell {
-      border-bottom: 2px solid #0f172a;
-      padding: 2px 4px 3px;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    .m5-cell.alarm-lo, .m5-top-voc.alarm-lo { background: #facc15; color: #111827; }
-    .m5-cell.alarm-hi, .m5-top-voc.alarm-hi { background: #dc2626; color: #ffffff; }
-    .m5-cell.alarm-ol, .m5-top-voc.alarm-ol { background: #7c3aed; color: #ffffff; }
-    .m5-cell-val { font-size: 23px; font-weight: 900; text-align: right; line-height: 1.05; }
-    .m5-cell-lbl { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 900; }
-
-    /* 五用輸入卡、O2 前置條、CF 換算、生理症狀提示 */
     .o2-precheck-bar {
       background: var(--surface-2);
       border: 1.5px solid var(--accent);
@@ -961,7 +884,6 @@
       cursor: pointer;
     }
 
-    /* 換算雙卡與分段按鈕 */
     .conv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .conv-card {
       background: var(--surface-2);
@@ -1005,7 +927,6 @@
     }
     .toggle-row input { width: 20px; height: 20px; flex-shrink: 0; }
 
-    /* 指揮官動態行動卡片 */
     .action-card {
       background: var(--surface);
       border: 2.5px solid #16a34a;
@@ -1086,9 +1007,6 @@
       margin-bottom: 8px;
     }
 
-    /* =========================================================
-       頁籤 2：現場狀況 3×3 風向盤 ＋ ERG 2024 警戒區地圖
-       ========================================================= */
     .un-meta-row {
       display: flex;
       justify-content: space-between;
@@ -1173,25 +1091,6 @@
       line-height: 1.15;
     }
     .bleve-cap-btn.active { background: #dc2626; border-color: #facc15; color: #fef08a; }
-    .map-quick-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-      margin-bottom: 8px;
-    }
-    .map-quick-pill {
-      min-height: 36px;
-      border-radius: 8px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .map-quick-pill.is-on { background: var(--accent); border-color: var(--accent-dark); color: #fff; }
-    .map-quick-pill.is-fire { background: #dc2626; border-color: #991b1b; color: #fef08a; }
     .map-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -1272,9 +1171,6 @@
       line-height: 1.45;
     }
 
-    /* =========================================================
-       頁籤 3：H.A.Z.M.A.T. 檢核清單與流程圖
-       ========================================================= */
     .haz-progress-bar {
       width: 100%;
       height: 12px;
@@ -1313,9 +1209,6 @@
     .haz-item input { width: 20px; height: 20px; margin-top: 1px; flex-shrink: 0; }
     .haz-item.done { opacity: 0.72; text-decoration: line-through; background: var(--ok-bg); }
 
-    /* =========================================================
-       頁籤 4 & 5：儀器指南與偵檢極限專頁
-       ========================================================= */
     .xp-key-info {
       margin-top: 10px;
       padding: 10px;
@@ -1408,9 +1301,6 @@
       font-weight: 900;
     }
 
-    /* =========================================================
-       頁籤 6：緊急通報聯絡網
-       ========================================================= */
     .contact-card {
       display: flex;
       justify-content: space-between;
@@ -1440,9 +1330,6 @@
       flex-shrink: 0;
     }
 
-    /* =========================================================
-       底部固定 6 大頁籤
-       ========================================================= */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -1487,9 +1374,6 @@
       background: #dc2626;
     }
 
-    /* =========================================================
-       頂部展開：計時報告中心、支援警示跳窗與 Toast
-       ========================================================= */
     .report-overlay {
       position: fixed;
       inset: 0;
@@ -1611,6 +1495,35 @@
       margin-bottom: 10px;
       line-height: 1.4;
     }
+    .modal-cordon-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .modal-cordon-desc {
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.45;
+      margin-bottom: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+    .modal-card.tier-pale-yellow { border-color: #eab308; }
+    .modal-card.tier-pale-yellow h2 { color: #a16207; }
+    .modal-card.tier-pale-yellow .modal-main-msg { background: #fef9c3; color: #854d0e; border-color: #eab308; }
+    .modal-card.tier-bright-yellow { border-color: #facc15; box-shadow: 0 0 0 3px #facc15, 0 12px 36px rgba(234, 179, 8, 0.35); }
+    .modal-card.tier-bright-yellow h2 { color: #854d0e; }
+    .modal-card.tier-bright-yellow .modal-cordon-tag { background: #facc15; color: #111827; border: 1.5px solid #ca8a04; }
+    .modal-card.tier-bright-yellow .modal-cordon-desc { background: #fef08a; color: #713f12; border: 1.5px solid #eab308; }
+    .modal-card.tier-bright-yellow .modal-main-msg { background: #fef08a; color: #713f12; border-color: #eab308; }
+    .modal-card.tier-red { border-color: #dc2626; }
+    .modal-card.tier-red h2 { color: #dc2626; }
+    .modal-card.tier-red .modal-cordon-tag { background: #dc2626; color: #ffffff; border: 1.5px solid #991b1b; }
+    .modal-card.tier-red .modal-cordon-desc { background: #fee2e2; color: #991b1b; border: 1.5px solid #dc2626; }
+    .modal-card.tier-red .modal-main-msg { background: #fee2e2; color: #991b1b; border-color: #dc2626; }
     .toast {
       position: fixed;
       left: 50%;
@@ -1638,7 +1551,6 @@
   </style>
 </head>
 <body>
-  <!-- ==================== 頂部固定標頭 ==================== -->
   <header class="app-header">
     <div class="header-top">
       <div class="header-title-group">
@@ -1650,7 +1562,7 @@
           <option value="dark">模式：深色戰術</option>
           <option value="sunlight">模式：戶外強光</option>
         </select>
-        <span class="version-box">v3.2</span>
+        <span class="version-box">v3.5</span>
       </div>
     </div>
     <div class="header-sub">
@@ -1666,9 +1578,7 @@
     </div>
   </header>
 
-  <!-- ==================== 跨頁籤即時警示橫幅 ==================== -->
   <div class="cross-banner-wrap">
-    <!-- 1. 定時偵檢到期提醒橫幅 -->
     <div id="timerAlertBanner" class="timer-alert-banner hidden">
       <div id="timerAlertMsg">⏰ 定時偵檢時間到！請立即執行偵檢並回報最新數值</div>
       <div class="timer-alert-actions">
@@ -1679,19 +1589,16 @@
       </div>
     </div>
 
-    <!-- 2. 數值非 0 常駐支援請求橫幅 -->
     <div id="supportAlertBanner" class="support-alert-banner hidden">
       <span>🚨 請求探測器、消防大中分隊及警察、瓦斯等相關單位支援</span>
       <button type="button" onclick="switchTab('tab6')">📞 緊急通報</button>
     </div>
 
-    <!-- 3. 25% 以上 / OL 極危強制撤離橫幅 -->
     <div id="evacTopBanner" class="evac-top-banner hidden">
       <span id="evacTopBannerText">🚨 極危警報！已達強制撤離門檻 — 立即撤離人員並禁絕一切火源！</span>
     </div>
   </div>
 
-  <!-- ==================== STEP 0：初始氣體與設備選擇入口 ==================== -->
   <section id="step0View" class="step0-wrap">
     <div class="inst-picker-box">
       <div class="inst-picker-title">
@@ -1701,23 +1608,16 @@
       <div class="inst-grid">
         <button type="button" class="inst-btn active" data-inst="xp3110" onclick="selectInstrument('xp3110')">
           <svg viewBox="0 0 80 64" width="66" height="52" aria-label="XP-3110 卡通扁平圖示" style="margin-bottom:2px; flex-shrink:0;">
-            <!-- 綠色軟管與不鏽鋼探針 -->
             <path d="M58 18 C64 8, 22 4, 15 24 C10 38, 30 48, 24 54 C18 59, 9 48, 16 38" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/>
             <line x1="25" y1="31" x2="36" y2="8" stroke="#64748b" stroke-width="3.5" stroke-linecap="round"/>
             <line x1="36" y1="8" x2="39" y2="2" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
             <rect x="20" y="29" width="8" height="12" rx="3" transform="rotate(24 24 35)" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
-            <!-- XP-3110 黑灰色主機外殼 -->
             <rect x="37" y="13" width="32" height="48" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
-            <!-- 綠色 LCD 螢幕 -->
             <rect x="41" y="19" width="24" height="13" rx="2.5" fill="#84cc16" stroke="#3f6212" stroke-width="1.2"/>
             <path d="M44 26 Q53 21 62 26" fill="none" stroke="#1a2e05" stroke-width="1.2"/>
             <text x="53" y="30.5" text-anchor="middle" fill="#1a2e05" font-size="6.5" font-weight="900" font-family="monospace">0.0</text>
-            <!-- 五鍵盾形按鍵區 -->
             <path d="M42 36 L64 36 C65 44, 59 51, 53 52 C47 51, 41 44, 42 36 Z" fill="#e2e8f0"/>
             <circle cx="53" cy="43" r="3.5" fill="#10b981"/>
-            <rect x="44" y="38" width="5" height="3" rx="1" fill="#475569"/>
-            <rect x="57" y="38" width="5" height="3" rx="1" fill="#475569"/>
-            <!-- 橘色型號標籤 -->
             <rect x="44" y="54" width="18" height="4.5" rx="2" fill="#f97316"/>
           </svg>
           <strong>XP-3110</strong>
@@ -1725,15 +1625,11 @@
         </button>
         <button type="button" class="inst-btn inst-bw" data-inst="multi5" onclick="selectInstrument('multi5')">
           <svg viewBox="0 0 80 64" width="66" height="52" aria-label="五用氣體探測器 卡通扁平圖示" style="margin-bottom:2px; flex-shrink:0;">
-            <!-- 黃色防震外殼 -->
             <rect x="20" y="3" width="40" height="58" rx="11" fill="#facc15" stroke="#a16207" stroke-width="2.2"/>
-            <!-- 頂部與兩側白黃警示燈條 -->
             <rect x="30" y="6" width="20" height="3.5" rx="1.8" fill="#fef9c3" stroke="#ca8a04" stroke-width="0.8"/>
             <rect x="22" y="16" width="3" height="16" rx="1.5" fill="#fef9c3"/>
             <rect x="55" y="16" width="3" height="16" rx="1.5" fill="#fef9c3"/>
-            <!-- 黑色面板與螢幕 -->
             <rect x="26" y="12" width="28" height="43" rx="5" fill="#0f172a"/>
-            <!-- 五氣體讀值條 -->
             <text x="29" y="20" fill="#38bdf8" font-size="6.5" font-weight="900" font-family="monospace">20.9</text>
             <text x="51" y="20" text-anchor="end" fill="#cbd5e1" font-size="4.8" font-weight="800">O₂</text>
             <text x="29" y="26" fill="#facc15" font-size="6.5" font-weight="900" font-family="monospace">0</text>
@@ -1744,7 +1640,6 @@
             <text x="51" y="38" text-anchor="end" fill="#cbd5e1" font-size="4.8" font-weight="800">H₂S</text>
             <text x="29" y="44" fill="#c084fc" font-size="6.5" font-weight="900" font-family="monospace">0</text>
             <text x="51" y="44" text-anchor="end" fill="#cbd5e1" font-size="4.8" font-weight="800">VOC</text>
-            <!-- 單鍵操作按鈕與蜂鳴孔 -->
             <rect x="34" y="48" width="12" height="5" rx="2" fill="#475569" stroke="#94a3b8" stroke-width="0.9"/>
             <circle cx="29.5" cy="51.5" r="1.5" fill="#ef4444"/>
           </svg>
@@ -1804,9 +1699,7 @@
     </details>
   </section>
 
-  <!-- ==================== 主應用程式（6 大頁籤） ==================== -->
   <main id="mainApp" class="container hidden">
-    <!-- 頁籤 1：📊 數值決策 -->
     <section id="tab1" class="tab-panel">
       <div class="card">
         <div class="inst-mini-bar" aria-label="切換偵檢設備">
@@ -1849,7 +1742,6 @@
           <div id="xpTargetGas" class="xp-target-gas">對象氣體：1-01 (CH₄)</div>
         </div>
 
-        <!-- 模式 A：XP-3110 深綠 LCD 儀表板 -->
         <div id="xpLcdWrap">
           <div id="xpLcdBezel" class="xp-lcd-bezel">
             <div class="xp-led-row" aria-label="XP-3110 警報指示燈">
@@ -1868,10 +1760,8 @@
           </div>
         </div>
 
-        <!-- 模式 B：Honeywell BW Ultra / GasAlertMicro 5 五用模擬面板 -->
         <div id="multiLcdWrap" class="hidden"></div>
 
-        <!-- 五用機偵測 LNG/LPG 時的精簡 O2 前置確認 -->
         <div id="gasModeO2Bar" class="o2-precheck-bar hidden">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
             <strong style="font-size:12.5px;">🫁 五用前置確認：先看 O₂ 氧氣（正常 20.9%）</strong>
@@ -1890,14 +1780,12 @@
           </div>
         </div>
 
-        <!-- 共用主 LEL 輸入列 + 紫色 OL 按鈕 -->
         <div id="lelPrimaryLabel" class="field-label hidden" style="color:var(--amber-text); font-weight:900;">🔥 可燃性氣體 LEL 讀值（% LEL・0～100%）</div>
         <div class="xp-input-ol-row">
           <input type="number" id="lelInput" class="xp-num-input" min="0" max="100" step="0.1" value="0" oninput="onLelInput()" onchange="onLelInputDone()" onblur="onLelInputDone()" onkeydown="if(event.key==='Enter'){this.blur();onLelInputDone();}" aria-label="儀器數值 %LEL" />
           <button type="button" id="btnOlBig" class="btn-ol-big" onclick="toggleOL()">OL 超量程</button>
         </div>
 
-        <!-- 2×4 快捷數值按鈕 -->
         <div class="quick-grid">
           <button type="button" class="quick-btn" data-q="0" onclick="setLel(0)">0%</button>
           <button type="button" class="quick-btn" data-q="5" onclick="setLel(5)">5%</button>
@@ -1909,7 +1797,6 @@
           <button type="button" class="quick-btn q-ol" data-q="OL" onclick="setOL()">OL</button>
         </div>
 
-        <!-- 五用機專用：LEL 修正係數 (CF) 即時換算條 -->
         <div id="lelCfBox" class="cf-box hidden">
           <div class="cf-head">
             <span>🧮 LEL 目標氣體修正係數（CF・出廠甲烷＝1.0）</span>
@@ -1930,7 +1817,6 @@
           </div>
         </div>
 
-        <!-- 未知氣體＋五用專用：其餘四氣體直覺輸入 -->
         <div id="fiveGasInputsWrap" class="hidden" style="margin-bottom:10px;">
           <div style="font-size:11.5px; font-weight:900; color:var(--muted); margin-bottom:5px;">
             ⚡ 指揮官快速情境帶入／歸零（點擊上方模擬螢幕各列亦可直接跳轉輸入）：
@@ -2026,11 +1912,9 @@
           </div>
         </div>
 
-        <!-- 雙氣體換算顯示 -->
         <div id="convDisplay" class="conv-grid"></div>
       </div>
 
-      <!-- 門檻標準、洩漏源與記錄控制 -->
       <div class="card">
         <div class="seg-group">
           <div class="field-label">判讀標準切換</div>
@@ -2072,7 +1956,6 @@
         <button type="button" class="btn btn-primary" style="width:100%;" onclick="recordMeasurement(false)">📝 記錄本次偵檢數值至計時報告</button>
       </div>
 
-      <!-- 動態指揮官行動決策卡片 -->
       <div id="actionCard" class="action-card">
         <div id="actionHazardHeader" class="action-hazard-header hidden">
           <span id="actionHazardTitle" class="action-hazard-title">🚨 濃度達 25% 以上！立即強制撤離</span>
@@ -2088,7 +1971,6 @@
         </div>
       </div>
 
-      <!-- 119 指揮中心回報話術 -->
       <div class="card">
         <div class="card-title">📻 119 指揮中心即時回報話術</div>
         <div id="radioReportPreview" class="radio-box">報告指揮中心，現場準備偵檢中。</div>
@@ -2096,9 +1978,7 @@
       </div>
     </section>
 
-    <!-- 頁籤 2：🗺️ 定位地圖（第1項現場狀況、第2項定位地圖，條件順序：有無火災→大小洩漏→白天晚上） -->
     <section id="tab2" class="tab-panel hidden">
-      <!-- 1. 現場狀況（3×3 九宮格風向盤＋ERG 條件） -->
       <div class="card">
         <div class="card-title">🌬️ 1. 現場狀況（風吹向哪裡＝下風處）</div>
         <div class="un-meta-row">
@@ -2106,7 +1986,6 @@
           <span id="windFromText">來風：正北風 0°</span>
         </div>
 
-        <!-- 未知氣體專用：ERG 2024 物質／指南選擇 -->
         <div id="unknownErgPicker" class="hidden" style="background:var(--surface-2); border:1.5px solid #6d28d9; border-radius:11px; padding:8px 10px; margin-bottom:10px;">
           <label class="field-label" for="unknownErgSelect" style="color:#6d28d9; font-weight:900;">
             📘 未知氣體 ERG 2024 套用基準（依五用說明書／讀值自動對應）
@@ -2123,7 +2002,6 @@
           </select>
         </div>
 
-        <!-- 順序 ① 有無火災 → ② 大小洩漏 → ③ 白天晚上 -->
         <div class="seg-group">
           <div class="field-label">① 有無火災（ERG 2024 隔離距離基準）</div>
           <div class="seg-row">
@@ -2148,14 +2026,12 @@
           </div>
         </div>
 
-        <!-- LPG + 有火災 專用：ERG 2024 p.359 BLEVE 9 級容量選擇器 -->
         <div id="bleveCapBox" class="hidden" style="background:rgba(220,38,38,0.1); border:2px solid #dc2626; border-radius:12px; padding:9px; margin-bottom:10px;">
           <strong style="font-size:12.5px; color:var(--danger);">🔥 LPG BLEVE 安全防護容量（ERG 2024 第 359 頁）</strong>
           <div id="bleveCapGrid" class="bleve-cap-grid"></div>
           <div id="bleveDetailText" style="font-size:11.5px; font-weight:800; margin-top:7px; line-height:1.45;"></div>
         </div>
 
-        <!-- 3×3 九宮格風向盤 -->
         <div class="field-label">點選「風吹向哪裡（下風處）」</div>
         <div class="wind-grid-3x3">
           <button type="button" class="wind-btn" data-dir="NW" onclick="setWindTo('NW')">↖<br>西北</button>
@@ -2181,7 +2057,6 @@
         <button type="button" id="btnCompass" class="btn" style="width:100%;" onclick="toggleCompassWind()">📱 手機對風實測（啟用電子羅盤）</button>
       </div>
 
-      <!-- 2. 現場定位與 ERG 警戒區地圖 -->
       <div class="card">
         <div class="card-title">📍 2. 現場定位與 ERG 警戒區地圖</div>
         <div class="input-row" style="grid-template-columns: 1fr auto;">
@@ -2234,7 +2109,6 @@
       </div>
     </section>
 
-    <!-- 頁籤 3：✅ 檢核流程（H.A.Z.M.A.T.） -->
     <section id="tab3" class="tab-panel hidden">
       <div class="card">
         <div class="card-title">
@@ -2243,7 +2117,6 @@
         </div>
         <div class="haz-progress-bar"><div id="hazProgressFill" class="haz-progress-fill"></div></div>
 
-        <!-- 簡易連動流程圖 -->
         <svg viewBox="0 0 480 68" style="width:100%; display:block; margin-bottom:10px;">
           <rect id="flowH" x="2" y="10" width="70" height="44" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
           <text x="37" y="29" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">H</text>
@@ -2275,7 +2148,6 @@
       </div>
     </section>
 
-    <!-- 頁籤 4：📟 儀器指南 -->
     <section id="tab4" class="tab-panel hidden">
       <div class="card">
         <div class="card-title" style="margin-bottom:8px;">📟 選擇欲檢視之偵檢儀器操作指南</div>
@@ -2315,7 +2187,6 @@
         </div>
       </div>
 
-      <!-- 子頁 4-1：COSMOS XP-3110 -->
       <div id="guidePane_xp3110">
         <div class="card">
           <div class="card-title">🔄 本局 XP-3110 對象氣體切換步驟</div>
@@ -2372,7 +2243,6 @@
         </div>
       </div>
 
-      <!-- 子頁 4-2：五用氣體探測器（整合 BW Ultra / Micro 5） -->
       <div id="guidePane_multi5" class="hidden">
         <div class="card">
           <div class="card-title">🟡 五用氣體探測器（BW Ultra / Micro 5）開機與操作</div>
@@ -2441,7 +2311,6 @@
       </details>
     </section>
 
-    <!-- 頁籤 5（獨立專頁）：⚠️ 偵檢極限與盲區 -->
     <section id="tab5" class="tab-panel hidden">
       <div class="limit-hero">
         <h2>⚠️ 偵檢儀器操作極限與「無法偵檢／讀值失真」專頁</h2>
@@ -2538,7 +2407,6 @@
       </div>
     </section>
 
-    <!-- 頁籤 6：📞 緊急通報 -->
     <section id="tab6" class="tab-panel hidden">
       <div class="card">
         <div class="card-title">📞 緊急通報與查詢窗口（手機一鍵撥號）</div>
@@ -2565,7 +2433,6 @@
     </section>
   </main>
 
-  <!-- ==================== 底部固定 6 大頁籤 ==================== -->
   <nav id="bottomNav" class="bottom-nav hidden" aria-label="主要功能頁籤">
     <button type="button" class="nav-btn active" data-tab="tab1" onclick="switchTab('tab1')">
       <span class="nav-ico">📊</span><span>數值決策</span>
@@ -2588,11 +2455,10 @@
     </button>
   </nav>
 
-  <!-- ==================== 頂部展開：⏱️ 計時報告中心 ==================== -->
   <div id="reportOverlay" class="report-overlay hidden">
     <div class="report-inner">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;" class="no-print">
-        <strong style="font-size:16px;">⏱️ 定時偵檢計時與現場報告（v3.1）</strong>
+        <strong style="font-size:16px;">⏱️ 定時偵檢計時與現場報告（v3.5）</strong>
         <button type="button" class="btn btn-warn" style="min-height:40px; padding:5px 11px;" onclick="closeReportOverlay()">✕ 返回現場</button>
       </div>
 
@@ -2672,12 +2538,13 @@
     </div>
   </div>
 
-  <!-- ==================== 數值非 0 立即支援請求跳窗 ==================== -->
   <div id="supportModal" class="modal-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="supportModalTitle">
-    <div class="modal-card">
+    <div id="supportModalCard" class="modal-card tier-red">
+      <div id="supportModalCordonTag" class="modal-cordon-tag hidden">紅色封鎖線</div>
       <h2 id="supportModalTitle">🚨 偵測到非 0 濃度 — 請求支援</h2>
       <div id="supportModalReading" class="modal-reading">目前濃度：--</div>
-      <div class="modal-main-msg">請求大隊&amp;中隊&amp;分隊支援，現場每個小組均需攜帶探測器(請求支援探測器)</div>
+      <div id="supportModalCordonDesc" class="modal-cordon-desc hidden"></div>
+      <div id="supportModalMainMsg" class="modal-main-msg">請求大隊&amp;中隊&amp;分隊支援，現場每個小組均需攜帶探測器(請求支援探測器)</div>
       <div style="font-size:12px; color:var(--muted); font-weight:800; margin-bottom:12px;">
         📌 依本局會議決議：確認現場可測得濃度時，大隊即應於第一時間出勤落實安全確認、警戒管制與回報。
       </div>
@@ -2688,7 +2555,6 @@
     </div>
   </div>
 
-  <!-- ==================== 頂部「重置案件」二次確認視窗 ==================== -->
   <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" onclick="if(event.target===this) closeResetModal()">
     <div class="modal-card">
       <h2 id="resetModalTitle">🔄 是否重置案件？</h2>
@@ -2703,7 +2569,6 @@
     </div>
   </div>
 
-  <!-- ==================== 每 10 分鐘定時偵檢提醒跳窗 ==================== -->
   <div id="periodicModal" class="modal-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="periodicModalTitle">
     <div class="modal-card">
       <h2 id="periodicModalTitle">⏰ 定時偵檢提醒</h2>
@@ -2715,7 +2580,6 @@
     </div>
   </div>
 
-  <!-- ==================== 輕量提示 Toast ==================== -->
   <div id="toast" class="toast hidden"></div>
 
 <script>
@@ -2733,7 +2597,6 @@
     NW: { name: '西北', deg: 315, from: '東南風 135°', upwind: '東南（SE）' }
   };
 
-  // H.A.Z.M.A.T. 檢核項目
   const HAZMAT_GROUPS = [
     { key: 'H', title: 'H — 危害辨識（Hazard Identification）', items: [
       '確認氣體種類（天然氣 1-01／LPG 1-02／未知五用偵檢）',
@@ -2770,7 +2633,6 @@
     ]}
   ];
 
-  // 預設公用緊急通報聯絡窗口
   const DEFAULT_CONTACTS = [
     { name: '欣欣天然氣公司', phone: '02-2921-7811', desc: '24小時緊急搶修專線（轉搶修中心 分機 7276/7277；漏氣專線 02-2922-6666）' },
     { name: '新北市政府養護工程處', phone: '02-2225-3299', desc: '道路管線與挖掘管理查詢' },
@@ -2785,7 +2647,6 @@
     { name: '警察局（交通管制／協助疏散）', phone: '110', desc: '協助封鎖黃線外與強制撤離民眾' }
   ];
 
-  // XP-3110 按鍵說明
   const XP_KEY_DOCS = {
     bz: '<strong>BZ.STOP ▼（蜂鳴停止／下移）</strong><br>• 短按：警報時暫停蜂鳴音；平常狀態下顯示目前對象氣體編號（<code>1-01</code> / <code>1-02</code>）。<br>• 選單內：切換數值或下移選項。',
     light: '<strong>LIGHT ▲（背光燈／上移）</strong><br>• 短按：開啟／關閉 LCD 背光燈。<br>• 選單內：切換數值或上移選項。',
@@ -2794,7 +2655,6 @@
     air: '<strong>AIR ADJ.（空氣歸零校正）</strong><br>• 於潔淨空氣中長按 3 秒，執行自動歸零校正（嚴禁在含瓦斯環境操作！）。'
   };
 
-  // ERG 2024 第 359 頁（PDF p.361）LPG BLEVE 安全防護 9 級官方參考數據
   const BLEVE_TABLE = {
     '100':    { cap: '100 L (26.4 gal)',      mass: '40 kg',    failMin: 4, emptyMin: 8,  fireball: 10,  resp: 90,  minEvac: 154,  prefEvac: 307,  water: 97 },
     '400':    { cap: '400 L (106 gal)',       mass: '160 kg',   failMin: 4, emptyMin: 12, fireball: 16,  resp: 90,  minEvac: 244,  prefEvac: 488,  water: 195 },
@@ -2859,12 +2719,12 @@
   let clearConfirmArmed = false;
   let editingLogId = null;
   let supportAlertShown = false;
+  let lastSupportTier = 'none';
   let supportAlertTimer = null;
   let compassListening = false;
   let toastTimer = null;
   let audioCtx = null;
 
-  // ==================== 基礎工具函式 ====================
   function escapeHtml(str) {
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
@@ -2979,7 +2839,6 @@
       }
     } catch (e) {}
 
-    // 狀態型別安全防護
     if (!['light', 'dark', 'sunlight'].includes(state.theme)) state.theme = 'light';
     if (state.instrument === 'bw_ultra' || state.instrument === 'micro5') state.instrument = 'multi5';
     if (!['xp3110', 'multi5'].includes(state.instrument)) state.instrument = 'xp3110';
@@ -3006,7 +2865,6 @@
     if (typeof state.timerAlertEnabled !== 'boolean') state.timerAlertEnabled = true;
   }
 
-  // ==================== 主題與導覽控制 ====================
   function setTheme(theme) {
     const t = ['light', 'dark', 'sunlight'].includes(theme) ? theme : 'light';
     state.theme = t;
@@ -3166,27 +3024,14 @@
       if (bc) bc.checked = false;
     }
 
-    switchTab(state.activeTab || 'tab1');
-    if (state.timerAlertEnabled && !countdownHandle) {
+    if (state.timerAlertEnabled && !state.caseEnded) {
       startCountdown();
       if (!swHandle) toggleStopwatch();
-      showToast(`✅ 已選擇 ${instrumentName(state.instrument)} × ${gasReportName(type)}，啟動每 ${fmtIntervalLabel(state.timerIntervalSec)} 定時提醒與累計計時`);
-    } else if (!state.timerAlertEnabled) {
-      updateTimerUI();
-      showToast(`✅ 已選擇 ${instrumentName(state.instrument)} × ${gasReportName(type)}（定時警示目前已關閉）`);
     }
+
+    updateDecision(false);
+    syncMapAndErgZones(true);
     saveState();
-  }
-
-  // ==================== 換算與非 0 支援請求跳窗（防抖 1.2 秒） ====================
-  function calcPpm(lel, gasType) {
-    const factor = gasType === 'lpg' ? 180 : 500;
-    return Math.round(lel * factor);
-  }
-
-  function calcVol(lel, gasType) {
-    const base = gasType === 'lpg' ? 1.8 : 5.0;
-    return ((lel / 100) * base).toFixed(2);
   }
 
   function clearSupportAlertTimer() {
@@ -3198,20 +3043,83 @@
 
   function isAnyAbnormalReading() {
     if (state.isOL || state.lel > 0) return true;
-    if (isFiveGasDevice()) {
-      if (state.o2 < 19.5 || state.o2 > 23.5) return true;
-      if (isFullFiveGasMode()) {
-        if (state.coOL || state.co > 0 || state.h2sOL || state.h2s > 0 || state.h2sSuddenDrop || state.vocOL || state.voc > 0) {
-          return true;
-        }
-      }
+    if (isFiveGasDevice() && (state.o2 < 19.5 || state.o2 >= 23.5)) return true;
+    if (isFullFiveGasMode()) {
+      return !!(
+        state.coOL || state.co > 0 ||
+        state.h2sOL || state.h2s > 0 || state.h2sSuddenDrop ||
+        state.vocOL || state.voc > 0
+      );
     }
     return false;
   }
 
+  function calcPpm(lel, gas) {
+    const factor = gas === 'lpg' ? 180 : 500;
+    return Math.round((Number(lel) || 0) * factor);
+  }
+
+  function calcVol(lel, gas) {
+    const factor = gas === 'lpg' ? 0.018 : 0.05;
+    return ((Number(lel) || 0) * factor).toFixed(2);
+  }
+
+  function getSupportTier() {
+    if (!isAnyAbnormalReading()) return 'none';
+    const cf = isFiveGasDevice() ? (state.lelCf || 1.0) : 1.0;
+    const effLel = state.isOL ? 101 : Number((state.lel * cf).toFixed(1));
+    const lelEval = Math.max(state.lel, effLel);
+    if (state.isOL || lelEval >= 25) return 'red25';
+    if (lelEval >= 20) return 'red20';
+    if (lelEval >= 10) return 'bright10';
+    return 'pale0';
+  }
+
   function openSupportModal() {
     const modal = document.getElementById('supportModal');
+    const card = document.getElementById('supportModalCard');
+    const titleEl = document.getElementById('supportModalTitle');
+    const tag = document.getElementById('supportModalCordonTag');
+    const desc = document.getElementById('supportModalCordonDesc');
+    const mainMsg = document.getElementById('supportModalMainMsg');
     const readingEl = document.getElementById('supportModalReading');
+    const tier = getSupportTier();
+
+    if (card) {
+      card.className = 'modal-card ' + (
+        tier === 'pale0' ? 'tier-pale-yellow' :
+        tier === 'bright10' ? 'tier-bright-yellow' :
+        'tier-red'
+      );
+    }
+    if (titleEl) {
+      titleEl.textContent = (tier === 'red25') ? '警告' : '🚨 偵測到非 0 濃度 — 請求支援';
+    }
+    if (tag) {
+      if (tier === 'bright10') {
+        tag.textContent = '黃色封鎖線';
+        tag.classList.remove('hidden');
+      } else if (tier === 'red20' || tier === 'red25') {
+        tag.textContent = '紅色封鎖線';
+        tag.classList.remove('hidden');
+      } else {
+        tag.classList.add('hidden');
+      }
+    }
+    if (desc) {
+      desc.classList.add('hidden');
+    }
+    if (mainMsg) {
+      if (tier === 'bright10') {
+        mainMsg.textContent = '考慮以水霧防護，避免產生點火源，劃設黃色封鎖線警戒。';
+      } else if (tier === 'red20') {
+        mainMsg.textContent = '考慮以水霧防護，避免產生點火源，劃設紅色封鎖線警戒。';
+      } else if (tier === 'red25') {
+        mainMsg.textContent = '立即撤離';
+      } else {
+        mainMsg.textContent = '請求大隊&中隊&分隊支援，現場每個小組均需攜帶探測器(請求支援探測器)';
+      }
+    }
     if (readingEl) {
       if (isFullFiveGasMode()) {
         const lelTxt = state.isOL ? 'OL' : `${state.lel.toFixed(1)}%LEL`;
@@ -3242,8 +3150,10 @@
 
   function maybeOpenSupportModal() {
     clearSupportAlertTimer();
-    if (isAnyAbnormalReading() && state.gas && !supportAlertShown) {
+    const tier = getSupportTier();
+    if (tier !== 'none' && state.gas && (!supportAlertShown || tier !== lastSupportTier)) {
       supportAlertShown = true;
+      lastSupportTier = tier;
       openSupportModal();
     }
   }
@@ -3253,7 +3163,8 @@
     const inputEl = document.getElementById(inputId || 'lelInput');
     const raw = (inputEl ? inputEl.value : '').trim();
     if (!raw || raw.endsWith('.')) return;
-    if (isAnyAbnormalReading() && state.gas && !supportAlertShown) {
+    const tier = getSupportTier();
+    if (tier !== 'none' && state.gas && (!supportAlertShown || tier !== lastSupportTier)) {
       supportAlertTimer = setTimeout(() => {
         supportAlertTimer = null;
         maybeOpenSupportModal();
@@ -3261,7 +3172,6 @@
     }
   }
 
-  // ==================== 頁籤 1：輸入事件處理 ====================
   function onLelInput() {
     state.isOL = false;
     const raw = (document.getElementById('lelInput').value || '').trim();
@@ -3367,11 +3277,7 @@
   function toggleToxicOL(g) {
     clearSupportAlertTimer();
     const idMap = { h2s: 'h2sInput', co: 'coInput', voc: 'vocInput' };
-    const maxMap = {
-      h2s: 500,
-      co: 2000,
-      voc: 1000
-    };
+    const maxMap = { h2s: 500, co: 2000, voc: 1000 };
     const next = !state[`${g}OL`];
     state[`${g}OL`] = next;
     state[g] = next ? maxMap[g] : 0;
@@ -3447,7 +3353,6 @@
     updateDecision(preset !== 'clean');
   }
 
-  // ==================== 繪製五用模擬 LCD 與徽章 ====================
   function renderMultiGasLcd(level) {
     const wrap = document.getElementById('multiLcdWrap');
     if (!wrap || !isFiveGasDevice()) return;
@@ -3503,7 +3408,6 @@
     if (gmBar) gmBar.classList.toggle('o2-danger', o2 < 19.5 || o2 >= 23.5);
     if (gmBadge) { gmBadge.className = `fg-badge ${o2Cls}`; gmBadge.textContent = o2BadgeTxt; }
 
-    // LEL 修正係數 (CF)
     const cf = state.lelCf || 1.0;
     const cfBox = document.getElementById('lelCfBox');
     const cfBadge = document.getElementById('cfActiveBadge');
@@ -3592,7 +3496,6 @@
       vocSym);
   }
 
-  // ==================== 核心決策運算（完全修復閉合與重複邏輯） ====================
   function updateDecision(triggerImmediateSupport) {
     const gas = state.gas || 'lng';
     const lel = state.lel;
@@ -3606,9 +3509,9 @@
     const bleveOn = gas === 'lpg' && !!(bleveChk && bleveChk.checked);
     const odorOn = !!(odorChk && odorChk.checked);
 
-    // 數值歸 0 時重置跳窗旗標
     if (!isNonZero) {
       supportAlertShown = false;
+      lastSupportTier = 'none';
       clearSupportAlertTimer();
       closeSupportModal();
     }
@@ -3617,14 +3520,14 @@
     if (supportBanner) {
       supportBanner.classList.toggle('hidden', !(isNonZero && state.gas));
     }
-    if (triggerImmediateSupport && isNonZero && state.gas && !supportAlertShown) {
+    const curSupportTier = getSupportTier();
+    if (triggerImmediateSupport && curSupportTier !== 'none' && state.gas && (!supportAlertShown || curSupportTier !== lastSupportTier)) {
       maybeOpenSupportModal();
     }
 
     const odorRow = document.getElementById('odorRow');
     if (odorRow) odorRow.classList.toggle('hidden', isNonZero && gas !== 'unknown');
 
-    // 更新 OL 與 2×4 快捷鍵選中狀態（完整閉合）
     const btnOlBig = document.getElementById('btnOlBig');
     if (btnOlBig) btnOlBig.classList.toggle('active', isOL);
     document.querySelectorAll('.quick-btn').forEach(btn => {
@@ -3633,7 +3536,6 @@
       btn.classList.toggle('active', isActive);
     });
 
-    // 計算綜合警戒層級（含五用 O₂ / H₂S / CO / VOC 及 CF 修正後 LEL）
     const cf = is5 ? (state.lelCf || 1.0) : 1.0;
     const effLel = isOL ? 101 : Number((lel * cf).toFixed(1));
     const lelEval = Math.max(lel, effLel);
@@ -3653,7 +3555,6 @@
       level = 'low';
     }
 
-    // 更新 XP-3110 或五用儀表板
     if (is5) {
       renderMultiGasLcd(level);
       updateFiveGasInputBadges();
@@ -3703,7 +3604,6 @@
           : '⚠️ 達 25% 強制撤離門檻！立即執行撤離管制');
     }
 
-    // 跨頁籤 25%+ 極危橫幅
     const evacBanner = document.getElementById('evacTopBanner');
     const evacBannerText = document.getElementById('evacTopBannerText');
     if (evacBanner) evacBanner.classList.toggle('hidden', !(showHazard && state.gas));
@@ -3715,7 +3615,6 @@
           : `🚨 極危警報（${lel.toFixed(1)}% LEL）！已達強制撤離門檻，立即撤離並擴大管制！`);
     }
 
-    // 雙氣體換算卡片
     const lngPpm = isOL ? '>50,000' : calcPpm(lel, 'lng').toLocaleString('en-US');
     const lpgPpm = isOL ? '>18,000' : calcPpm(lel, 'lpg').toLocaleString('en-US');
     const lngVol = isOL ? '>5.00' : calcVol(lel, 'lng');
@@ -3735,19 +3634,14 @@
         '</div>';
     }
 
-    // 行動卡片外觀與標題
     const actionCard = document.getElementById('actionCard');
     const actionHazardHeader = document.getElementById('actionHazardHeader');
     const actionHazardTitle = document.getElementById('actionHazardTitle');
     const actionLevel = document.getElementById('actionLevel');
     const bleveBanner = document.getElementById('bleveBanner');
 
-    if (actionCard) {
-      actionCard.className = 'action-card lv-' + level;
-    }
-    if (actionHazardHeader) {
-      actionHazardHeader.classList.toggle('hidden', !showHazard);
-    }
+    if (actionCard) actionCard.className = 'action-card lv-' + level;
+    if (actionHazardHeader) actionHazardHeader.classList.toggle('hidden', !showHazard);
     if (actionHazardTitle) {
       actionHazardTitle.textContent = level === 'ol'
         ? '🟣 OL 超量程！立即全員撤離並擴大封鎖'
@@ -3766,7 +3660,6 @@
     if (actionLevel) actionLevel.textContent = levelTitles[level] || levelTitles.safe;
     if (bleveBanner) bleveBanner.classList.toggle('hidden', !bleveOn);
 
-    // 動態 PPE 建議橫幅
     const ppeEl = document.getElementById('ppeBanner');
     if (ppeEl) {
       if (isFull5) {
@@ -3787,14 +3680,10 @@
       }
     }
 
-    // 組合行動清單（先宣告 actions 陣列再逐項 push）
     const actions = [];
-
     if (isNonZero) {
       actions.push('🚨 <strong>立即請求支援（大隊第一時間出勤）</strong>：依本局會議決議，確認現場可測得濃度時大隊即應第一時間出勤；請求探測器、消防大中分隊及警察、瓦斯等相關單位支援。');
     }
-
-    // 五用氣體交叉判讀重點
     if (is5 && state.o2 < 19.5) {
       actions.push(`🫁 <strong>O₂ 氧氣不足（${state.o2.toFixed(1)}% VOL）— 最高優先警訊！</strong>：${state.o2 < 18 ? '已低於臺灣法定缺氧門檻（18%），無正壓 SCBA 嚴禁進入！' : '已觸發 19.5% 低警報，必須配戴正壓 SCBA！'}且<strong>缺氧會導致觸媒燃燒式 LEL 讀值嚴重低估失真${state.o2 < 10 ? '（<10% 輸出受抑制）' : ''}</strong>！`);
       if (isFull5 && !isOL && lel === 0 && !state.coOL && state.co === 0 && !state.h2sOL && state.h2s === 0 && !state.vocOL && state.voc === 0) {
@@ -3803,17 +3692,13 @@
     } else if (is5 && state.o2 >= 23.5) {
       actions.push(`🔥 <strong>O₂ 富氧高報（${state.o2.toFixed(1)}% VOL）</strong>：極易引發劇烈燃燒與閃燃！嚴禁油脂與一切火源！`);
     }
-
     if (is5 && cf > 1.0 && !isOL && lel > 0) {
       actions.push(`🧮 <strong>【LEL 校正係數（CF）低估修正】</strong>：針對 <strong>${escapeHtml(state.lelCfName)}（×${cf.toFixed(1)}）</strong>，螢幕 ${lel.toFixed(1)}% 推估真實濃度已達 <strong>${effLel}% LEL</strong>！${effLel >= 30 ? '已突破臺灣法定 30% 禁入線，立即撤離警戒！' : '務必以修正後數值作為警戒依據！'}`);
     } else if (is5 && !isOL && lel >= 30) {
       actions.push('⛔ <strong>【臺灣法定禁止進入線】</strong>：可燃性氣體達 <strong>≥30% LEL</strong>，依法嚴禁派員進入作業！');
     }
-
     if (isFull5) {
-      if (state.h2sSuddenDrop) {
-        actions.push('☠️ <strong>【致命陷阱：H₂S 讀值突降為 0／臭蛋味消失】</strong>：極可能是<strong>濃度驟升致感測器中毒飽和失效</strong>（且 ≥100 ppm 麻痺嗅覺），立即全隊撤離並強制防爆通風！');
-      }
+      if (state.h2sSuddenDrop) actions.push('☠️ <strong>【致命陷阱：H₂S 讀值突降為 0／臭蛋味消失】</strong>：極可能是<strong>濃度驟升致感測器中毒飽和失效</strong>（且 ≥100 ppm 麻痺嗅覺），立即全隊撤離並強制防爆通風！');
       if (state.h2sOL || state.h2s > 0) {
         const sym = (state.h2sOL || state.h2s >= 500) ? '30分鐘內致命／立即昏迷' : (state.h2s >= 100 ? '嗅覺瞬間麻痺（IDLH！）' : (state.h2s >= 15 ? '達 15 ppm 高報/STEL' : (state.h2s >= 10 ? '達 10 ppm 低報/PEL' : '可聞臭蛋味')));
         actions.push(`☠️ <strong>H₂S 硫化氫（${state.h2sOL ? 'OL 超限' : state.h2s + ' ppm'}）— ${sym}</strong>：比空氣重易聚下水道；高濃度抑制 LEL 探頭。👉 <strong>ERG 2024 UN 1053（指南 117・Table 1）</strong>已同步至分頁 2！`);
@@ -3836,7 +3721,6 @@
       }
     }
 
-    // 濃度與洩漏源戰術（完整套入 v2.12 指定細化規則）
     if (level === 'ol') {
       actions.push('🟣 <strong>OL 超量程（&gt;100% LEL）</strong>：現場已達爆炸範圍，全員立即撤出熱區，嚴禁任何火源與無線電火花，退至掩體外擴大封鎖！');
     } else if (level === 'extreme50' || level === 'evac25') {
@@ -3855,7 +3739,6 @@
       actions.push('👃 <strong>數值為 0 但有異味處置</strong>：持續偵檢並通知事業單位與環保單位到場確認；若皆未檢出可疑氣體，填寫「新北市政府消防局為民服務紀錄表」並請報案人、事業單位及環保單位三方簽名確認。');
     }
 
-    // 氣體特性提醒
     if (gas === 'lpg') {
       actions.push('⬇️ <strong>桶裝瓦斯（LPG・UN 1075・比空氣重）</strong>：易沉積於下水道、排水溝與地下室，偵檢管貼近低處' + (is5 ? '（注意五用機 LEL 出廠甲烷基準，測丙烷/丁烷需看 CF！）' : '（確認 XP-3110 切至 1-02）') + '；易燃氣體優先<strong>疏散</strong>而非就地避難。');
     } else if (gas === 'lng') {
@@ -3865,11 +3748,8 @@
     actions.push('🛑 <strong>止漏鐵律</strong>：未截斷氣源前切勿直接撲滅火焰；<strong>嚴禁擅自操作輸氣管線閥門</strong>（須與瓦斯公司協調）。');
 
     const listEl = document.getElementById('actionList');
-    if (listEl) {
-      listEl.innerHTML = actions.map(item => `<li>${item}</li>`).join('');
-    }
+    if (listEl) listEl.innerHTML = actions.map(item => `<li>${item}</li>`).join('');
 
-    // 119 指揮中心回報話術
     const dist = parseFloat((document.getElementById('distInput') || {}).value) || 0;
     const loc = ((document.getElementById('locInput') || {}).value || '').trim();
     const primaryPpm = gas === 'lpg' ? lpgPpm : lngPpm;
@@ -3893,9 +3773,7 @@
       const o2Add = is5 ? `（O₂ ${state.o2.toFixed(1)}%）` : '';
       radioTxt = `報告指揮中心，現場尚未確認洩漏源位置，以 ${instLabel} 於${loc || '警戒區域內'}測得最高${gasTag}濃度為 ${valDesc}${o2Add}。`;
     }
-    if (isNonZero) {
-      radioTxt += ' 請求探測器、消防大中分隊及警察、瓦斯等相關單位支援。';
-    }
+    if (isNonZero) radioTxt += ' 請求探測器、消防大中分隊及警察、瓦斯等相關單位支援。';
     const radioEl = document.getElementById('radioReportPreview');
     if (radioEl) radioEl.textContent = radioTxt;
 
@@ -3913,11 +3791,8 @@
     copyTextSafe(txt, '📋 已複製 119 指揮中心回報話術');
   }
 
-  // ==================== 頁籤 2：ERG 2024 警戒區（圓形＋正方形）與地圖 ====================
   function getEffectiveUnknownErg() {
-    if (state.unknownErgProfile && state.unknownErgProfile !== 'auto') {
-      return state.unknownErgProfile;
-    }
+    if (state.unknownErgProfile && state.unknownErgProfile !== 'auto') return state.unknownErgProfile;
     if (isFullFiveGasMode()) {
       if (state.h2sOL || state.h2s >= 10 || state.h2sSuddenDrop) return 'h2s';
       if (state.coOL || state.co >= 35) return 'co';
@@ -4046,18 +3921,12 @@
       }
     }
 
-    // 標準 ERG 2024 指南 115（LNG / LPG / 未知可燃氣）
     const nightNote = isNight ? '｜🌙 夜間逆溫・擴散緩慢（指南115不分晝夜，仍應提高警覺）' : '';
     if (isFire && state.gas === 'lpg') {
       const b = BLEVE_TABLE[state.bleveCapKey] || BLEVE_TABLE['100'];
       const iso = Math.max(b.minEvac, isLarge ? 1600 : 0);
       return {
-        isoRadius: iso,
-        prefRadius: b.prefEvac,
-        respRadius: b.resp,
-        downwindDist: 0,
-        hasSquare: false,
-        bleveData: b,
+        isoRadius: iso, prefRadius: b.prefEvac, respRadius: b.resp, downwindDist: 0, hasSquare: false, bleveData: b,
         isoLabel: `🔴 最小疏散／隔離圈 ${iso.toLocaleString('en-US')}m`,
         downwindLabel: `🟠 建議優先疏散 ${b.prefEvac.toLocaleString('en-US')}m｜🔵 應變人員 ${b.resp}m`,
         summary: `ERG 2024 指南 115 + p.359 BLEVE（${b.cap}）：最小疏散 ${b.minEvac}m／建議優先 ${b.prefEvac}m／火球半徑 ${b.fireball}m／最短失效 ${b.failMin} 分鐘／冷卻水量 ${b.water} L/min（瓶端 ±45° 飛片風險）！${nightNote}`
@@ -4139,7 +4008,6 @@
       }
     }
 
-    // 同步條件按鈕（① 有無火災 → ② 大小洩漏 → ③ 白天晚上）
     const setAct = (id, flag) => { const e = document.getElementById(id); if (e) e.classList.toggle('active', flag); };
     setAct('btnFireNo', !state.hasFire);
     setAct('btnFireYes', state.hasFire);
@@ -4148,7 +4016,6 @@
     setAct('btnTimeDay', state.dayNight === 'day');
     setAct('btnTimeNight', state.dayNight === 'night');
 
-    // BLEVE 9 級選擇器（僅 LPG + 有火災）
     const bBox = document.getElementById('bleveCapBox');
     const showBleve = (gas === 'lpg' && state.hasFire);
     if (bBox) bBox.classList.toggle('hidden', !showBleve);
@@ -4181,7 +4048,6 @@
     const vx = Math.cos(rad);
     const vy = Math.sin(rad);
 
-    // 找出需要包覆之最大 X / Y 距離（公尺）
     let maxAbsX = Math.max(erg.isoRadius, erg.prefRadius || 0, erg.respRadius || 0);
     let maxAbsY = maxAbsX;
 
@@ -4217,9 +4083,7 @@
     const H = (box && box.clientHeight) ? box.clientHeight : 340;
     const erg = getErgParams();
 
-    if (state.mapAutoZoom) {
-      state.mapZoom = computeAutoZoom(erg, W, H);
-    }
+    if (state.mapAutoZoom) state.mapZoom = computeAutoZoom(erg, W, H);
 
     const isRadar = state.mapType === 'radar';
     if (radarBg) radarBg.classList.toggle('hidden', !isRadar);
@@ -4258,9 +4122,7 @@
     const erg = getErgParams();
     if (legend) {
       const chips = [`<span class="legend-chip">${erg.isoLabel}</span>`];
-      if (erg.hasSquare) chips.push(`<span class="legend-chip">${erg.downwindLabel}</span>`);
-      else if (erg.bleveData) chips.push(`<span class="legend-chip">${erg.downwindLabel}</span>`);
-      else chips.push(`<span class="legend-chip">${erg.downwindLabel}</span>`);
+      chips.push(`<span class="legend-chip">${erg.downwindLabel}</span>`);
       chips.push('<span class="legend-chip">🟢 上風處集結</span>');
       legend.innerHTML = chips.join('');
     }
@@ -4287,7 +4149,6 @@
 
     const parts = [];
 
-    // 1. 下風防護正方形（完全依 ERG 2024 p.289 官方畫法，非扇形！）
     if (erg.hasSquare && erg.downwindDist > 0) {
       const Dpx = erg.downwindDist / mpp;
       const half = Dpx / 2;
@@ -4296,30 +4157,25 @@
       const p3x = cx + Dpx * ux + half * vx, p3y = cy + Dpx * uy + half * vy;
       const p4x = cx + Dpx * ux - half * vx, p4y = cy + Dpx * uy - half * vy;
       parts.push(`<polygon points="${p1x.toFixed(1)},${p1y.toFixed(1)} ${p2x.toFixed(1)},${p2y.toFixed(1)} ${p3x.toFixed(1)},${p3y.toFixed(1)} ${p4x.toFixed(1)},${p4y.toFixed(1)}" fill="rgba(249,115,22,0.26)" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="6,3"/>`);
-      // 正方形中心標籤
       const lbx = cx + Dpx * 0.55 * ux;
       const lby = cy + Dpx * 0.55 * uy;
       parts.push(`<rect x="${(lbx - 48).toFixed(1)}" y="${(lby - 10).toFixed(1)}" width="96" height="20" rx="5" fill="rgba(15,23,42,0.85)" stroke="#fb923c" stroke-width="1"/>`);
       parts.push(`<text x="${lbx.toFixed(1)}" y="${(lby + 4).toFixed(1)}" text-anchor="middle" fill="#fed7aa" font-size="10.5" font-weight="900">下風 ${erg.downwindDist}m 正方</text>`);
     }
 
-    // 2. BLEVE 建議優先疏散外圈（橘虛線）
     if (erg.prefRadius > 0) {
       const prPx = erg.prefRadius / mpp;
       parts.push(`<circle cx="${cx}" cy="${cy}" r="${prPx.toFixed(1)}" fill="rgba(249,115,22,0.12)" stroke="#f97316" stroke-width="2.2" stroke-dasharray="8,4"/>`);
     }
 
-    // 3. 初期隔離圓 / 火災隔離圈（紅圈）
     const isoPx = Math.max(8, erg.isoRadius / mpp);
     parts.push(`<circle cx="${cx}" cy="${cy}" r="${isoPx.toFixed(1)}" fill="rgba(220,38,38,0.26)" stroke="#dc2626" stroke-width="2.5"/>`);
 
-    // 4. BLEVE 應變人員最低距離內圈（藍虛線）
     if (erg.respRadius > 0) {
       const rpPx = Math.max(4, erg.respRadius / mpp);
       parts.push(`<circle cx="${cx}" cy="${cy}" r="${rpPx.toFixed(1)}" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,3"/>`);
     }
 
-    // 5. 垂直風向（側風）撤離箭頭（±v 方向）
     const arrowLen = Math.min(46, Math.max(20, isoPx * 0.65));
     [1, -1].forEach(sign => {
       const x2 = cx + sign * arrowLen * vx;
@@ -4328,25 +4184,20 @@
       parts.push(`<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3" fill="#facc15"/>`);
     });
 
-    // 6. 上風部署標記
     const upDist = Math.min(Math.max(isoPx + 22, 46), Math.min(W, H) * 0.42);
     const upX = Math.max(38, Math.min(W - 38, cx - upDist * ux));
     const upY = Math.max(24, Math.min(H - 28, cy - upDist * uy));
     parts.push(`<rect x="${(upX - 36).toFixed(1)}" y="${(upY - 10).toFixed(1)}" width="72" height="20" rx="10" fill="#15803d" stroke="#86efac" stroke-width="1.5"/>`);
     parts.push(`<text x="${upX.toFixed(1)}" y="${(upY + 4).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="900">✅ 上風部署</text>`);
 
-    // 7. 洩漏源中心紅黃標記點
     parts.push(`<circle cx="${cx}" cy="${cy}" r="6" fill="#dc2626" stroke="#facc15" stroke-width="2.5"/>`);
 
-    // 8. 右上指北針
     parts.push(`<g transform="translate(${W - 28}, 28)"><circle r="16" fill="rgba(15,23,42,0.82)" stroke="#94a3b8" stroke-width="1.2"/><text y="-3" text-anchor="middle" fill="#facc15" font-size="10" font-weight="900">N</text><polygon points="0,-13 4,-5 -4,-5" fill="#dc2626"/><text y="11" text-anchor="middle" fill="#e2e8f0" font-size="8" font-weight="900">↑</text></g>`);
 
-    // 9. 左下動態比例尺
     const barM = erg.isoRadius >= 800 || erg.downwindDist >= 1200 ? 500 : (erg.isoRadius >= 300 || erg.downwindDist >= 500 ? 200 : 100);
     const barPx = Math.max(28, Math.min(110, barM / mpp));
     parts.push(`<g transform="translate(12, ${H - 18})"><rect x="-4" y="-14" width="${(barPx + 42).toFixed(0)}" height="20" rx="4" fill="rgba(15,23,42,0.78)"/><line x1="0" y1="0" x2="${barPx.toFixed(1)}" y2="0" stroke="#ffffff" stroke-width="3"/><text x="${(barPx + 5).toFixed(1)}" y="3" fill="#fef08a" font-size="10" font-weight="900">${barM}m</text></g>`);
 
-    // 10. 左上 Zoom 與狀態 HUD
     parts.push(`<g transform="translate(10, 10)"><rect width="112" height="22" rx="6" fill="rgba(15,23,42,0.82)" stroke="#475569" stroke-width="1"/><text x="8" y="15" fill="#e2e8f0" font-size="10" font-weight="900">Z${state.mapZoom}｜隔離 ${erg.isoRadius}m</text></g>`);
 
     svg.innerHTML = parts.join('');
@@ -4409,9 +4260,7 @@
     if (!val) return;
     state.address = val;
     const m = val.match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
-    if (m) {
-      state.coords = { lat: parseFloat(m[1]), lng: parseFloat(m[2]) };
-    }
+    if (m) state.coords = { lat: parseFloat(m[1]), lng: parseFloat(m[2]) };
     const iframe = document.getElementById('gmapIframe');
     if (iframe && state.mapType !== 'radar') {
       const t = state.mapType === 'k' ? 'k' : 'm';
@@ -4480,12 +4329,10 @@
     }
   }
 
-  // ==================== 頁籤 3：H.A.Z.M.A.T. 檢核清單 ====================
   function renderHazmat() {
     const container = document.getElementById('hazmatContainer');
     if (!container) return;
-    let total = 0;
-    let done = 0;
+    let total = 0, done = 0;
     const html = HAZMAT_GROUPS.map(g => {
       const itemsHtml = g.items.map((txt, idx) => {
         const key = `${g.key}_${idx}`;
@@ -4533,7 +4380,6 @@
     setNode('flowT', !!state.hazmatChecked.T_0, '#86efac');
   }
 
-  // ==================== 頁籤 6：緊急通報聯絡網 ====================
   function renderContacts() {
     const list = document.getElementById('contactsList');
     if (!list) return;
@@ -4596,15 +4442,12 @@
     ).join('');
   }
 
-  // ==================== 偵檢紀錄、趨勢圖與報告匯出 ====================
   function recordMeasurement(isAutoTimer) {
     const gas = state.gas || 'lng';
     const dist = parseFloat((document.getElementById('distInput') || {}).value) || 0;
     const locRaw = ((document.getElementById('locInput') || {}).value || '').trim();
     const loc = locRaw || (isAutoTimer ? `定時偵檢（第 ${state.timerCycle} 輪）` : (state.sourceKnown ? '洩漏源處' : '偵檢最高點'));
-    const ppm = state.isOL
-      ? (gas === 'lpg' ? '>18000' : '>50000')
-      : String(calcPpm(state.lel, gas));
+    const ppm = state.isOL ? (gas === 'lpg' ? '>18000' : '>50000') : String(calcPpm(state.lel, gas));
     const fiveSnap = isFiveGasDevice()
       ? `O₂:${state.o2.toFixed(1)}%` + (isFullFiveGasMode() ? ` CO:${state.coOL ? 'OL' : state.co} H₂S:${state.h2sOL ? 'OL' : state.h2s} VOC:${state.vocOL ? 'OL' : state.voc}` : '')
       : '';
@@ -4616,12 +4459,7 @@
       cycle: isAutoTimer ? state.timerCycle : null,
       inst: isFiveGasDevice() ? '五用氣體探測器' : 'XP-3110',
       gas: gas === 'lpg' ? 'LPG' : (gas === 'lng' ? 'LNG' : '未知'),
-      loc,
-      dist,
-      lel: state.lel,
-      isOL: state.isOL,
-      ppm,
-      fiveSnap
+      loc, dist, lel: state.lel, isOL: state.isOL, ppm, fiveSnap
     });
     renderLogsAndChart();
     updateFlowchartHighlight(isAnyAbnormalReading());
@@ -4629,15 +4467,8 @@
     if (!isAutoTimer) showToast('📝 已寫入偵檢紀錄至計時報告');
   }
 
-  function startEditLog(id) {
-    editingLogId = id;
-    renderLogsAndChart();
-  }
-
-  function cancelEditLog() {
-    editingLogId = null;
-    renderLogsAndChart();
-  }
+  function startEditLog(id) { editingLogId = id; renderLogsAndChart(); }
+  function cancelEditLog() { editingLogId = null; renderLogsAndChart(); }
 
   function saveEditLog(id) {
     const item = state.logs.find(l => l.id === id);
@@ -4716,11 +4547,8 @@
         chartWrap.innerHTML = '<div style="text-align:center; padding:18px; color:var(--muted); font-size:12px;">尚無數據，點選「記錄本次偵檢」後將自動繪製趨勢折線圖</div>';
         return;
       }
-      const W = 460;
-      const H = 160;
-      const padL = 34, padR = 14, padT = 14, padB = 26;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
+      const W = 460, H = 160, padL = 34, padR = 14, padT = 14, padB = 26;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
       const yFor = v => padT + plotH - (Math.min(100, Math.max(0, v)) / 100) * plotH;
       const xFor = i => pts.length === 1 ? padL + plotW / 2 : padL + (i / (pts.length - 1)) * plotW;
 
@@ -4749,7 +4577,6 @@
     }
   }
 
-  // ==================== 計時報告中心與定時提醒（預設每 10 分鐘） ====================
   function openReportOverlay() {
     renderLogsAndChart();
     updateTimerUI();
@@ -4793,19 +4620,14 @@
     if (countdownHandle) clearInterval(countdownHandle);
     countdownHandle = setInterval(() => {
       state.timerRemainSec--;
-      if (state.timerRemainSec <= 0) {
-        triggerTimerAlert(false);
-      }
+      if (state.timerRemainSec <= 0) triggerTimerAlert(false);
       updateTimerUI();
     }, 1000);
     updateTimerUI();
   }
 
   function pauseCountdown() {
-    if (countdownHandle) {
-      clearInterval(countdownHandle);
-      countdownHandle = null;
-    }
+    if (countdownHandle) { clearInterval(countdownHandle); countdownHandle = null; }
     updateTimerUI();
   }
 
@@ -4838,16 +4660,13 @@
     if (secEl) secEl.value = s % 60;
     updateTimerUI();
     saveState();
-    showToast(state.timerAlertEnabled
-      ? `⏰ 已設定定時提醒間隔：每 ${fmtIntervalLabel(s)}`
-      : `⏰ 已設定間隔：每 ${fmtIntervalLabel(s)}（目前定時警示已關閉）`);
+    showToast(state.timerAlertEnabled ? `⏰ 已設定定時提醒間隔：每 ${fmtIntervalLabel(s)}` : `⏰ 已設定間隔：每 ${fmtIntervalLabel(s)}（目前定時警示已關閉）`);
   }
 
   function applyCustomTimer() {
     const m = Math.max(0, Math.min(180, parseInt((document.getElementById('customMin') || {}).value, 10) || 0));
     const s = Math.max(0, Math.min(59, parseInt((document.getElementById('customSec') || {}).value, 10) || 0));
-    const total = Math.max(5, m * 60 + s);
-    setTimerIntervalSec(total);
+    setTimerIntervalSec(Math.max(5, m * 60 + s));
   }
 
   function saveTimerToggles() {
@@ -4872,9 +4691,7 @@
     saveState();
   }
 
-  function disableTimerAlertFromBanner() {
-    toggleTimerAlertEnabled(false);
-  }
+  function disableTimerAlertFromBanner() { toggleTimerAlertEnabled(false); }
 
   function triggerTimerAlert(isTest) {
     if (!isTest && (!state.timerAlertEnabled || state.caseEnded)) return;
@@ -4968,10 +4785,7 @@
   }
 
   function resetStopwatch() {
-    if (swHandle) {
-      clearInterval(swHandle);
-      swHandle = null;
-    }
+    if (swHandle) { clearInterval(swHandle); swHandle = null; }
     swSec = 0;
     const el = document.getElementById('swDisplay');
     const btn = document.getElementById('btnSwToggle');
@@ -4979,7 +4793,6 @@
     if (btn) btn.textContent = '▶ 開始計時';
   }
 
-  // ==================== 匯出與重置案件 ====================
   function buildReportText() {
     const info = WIND_DIRS[state.windTo] || WIND_DIRS.S;
     const erg = getErgParams();
@@ -4989,7 +4802,7 @@
     const ergZoneDesc = erg.isoLabel + (erg.hasSquare ? ' ＋ ' + erg.downwindLabel : '');
 
     return [
-      '【瓦斯／天然氣外洩搶救現場指揮報告 v3.1】',
+      '【瓦斯／天然氣外洩搶救現場指揮報告 v3.5】',
       `產出時間：${new Date().toLocaleString('zh-TW')}`,
       `偵檢設備：${instrumentName(state.instrument)}`,
       `氣體種類：${gasReportName(state.gas)}`,
@@ -5006,7 +4819,7 @@
       ...(state.notifyLogs.length ? state.notifyLogs.map(n => `${n.time} 通報 ${n.name} (${n.phone})`) : ['無']),
       '--- 偵檢與定時警示紀錄 ---',
       ...(state.logs.length ? state.logs.map(l => `${l.time} ${l.type === 'auto_timer' ? `[定時第${l.cycle || ''}輪]` : '[手動]'} [${l.inst || 'XP-3110'}|${l.gas}] ${l.loc}(${l.dist}m): ${l.isOL ? 'OL' : l.lel + '%LEL'} / ${l.ppm}ppm${l.fiveSnap ? ' (' + l.fiveSnap + ')' : ''}`) : ['無']),
-      '--- 系統版本：v3.1 ---'
+      '--- 系統版本：v3.5 ---'
     ].join('\n');
   }
 
@@ -5026,14 +4839,8 @@
     }
   }
 
-  function copyLineReport() {
-    copyTextSafe(buildReportText(), '📋 已複製 LINE 完整戰情回報文字');
-  }
-
-  function downloadTxtReport() {
-    downloadFile(buildReportText(), `gas_report_v3.1_${Date.now()}.txt`, 'text/plain;charset=utf-8');
-    showToast('📄 已下載 .TXT 報告');
-  }
+  function copyLineReport() { copyTextSafe(buildReportText(), '📋 已複製 LINE 完整戰情回報文字'); }
+  function downloadTxtReport() { downloadFile(buildReportText(), `gas_report_v3.5_${Date.now()}.txt`, 'text/plain;charset=utf-8'); showToast('📄 已下載 .TXT 報告'); }
 
   function downloadCsvReport() {
     const rows = ['時間,類型,設備,氣體,位置/事件,距離(m),%LEL,ppm,五用快照'];
@@ -5042,32 +4849,17 @@
       const safeSnap = String(l.fiveSnap || '').replace(/"/g, '""');
       rows.push(`${l.time},${l.type === 'auto_timer' ? '定時自動紀錄' : '手動偵檢'},${l.inst || 'XP-3110'},${l.gas},"${safeLoc}",${l.dist},${l.isOL ? 'OL' : l.lel},${l.ppm},"${safeSnap}"`);
     });
-    downloadFile('\uFEFF' + rows.join('\n'), `gas_logs_v3.1_${Date.now()}.csv`, 'text/csv;charset=utf-8');
+    downloadFile('\uFEFF' + rows.join('\n'), `gas_logs_v3.5_${Date.now()}.csv`, 'text/csv;charset=utf-8');
     showToast('📊 已下載 .CSV 紀錄');
   }
 
   function printReport() {
-    try {
-      window.print();
-    } catch (e) {
-      showToast('⚠️ 目前環境不支援直接列印，請改用複製或下載報告');
-    }
+    try { window.print(); } catch (e) { showToast('⚠️ 目前環境不支援直接列印，請改用複製或下載報告'); }
   }
 
-  function openResetModal() {
-    const modal = document.getElementById('resetModal');
-    if (modal) modal.classList.remove('hidden');
-  }
-
-  function closeResetModal() {
-    const modal = document.getElementById('resetModal');
-    if (modal) modal.classList.add('hidden');
-  }
-
-  function confirmResetCase() {
-    closeResetModal();
-    performCaseReset();
-  }
+  function openResetModal() { const modal = document.getElementById('resetModal'); if (modal) modal.classList.remove('hidden'); }
+  function closeResetModal() { const modal = document.getElementById('resetModal'); if (modal) modal.classList.add('hidden'); }
+  function confirmResetCase() { closeResetModal(); performCaseReset(); }
 
   function performCaseReset() {
     try {
@@ -5082,46 +4874,17 @@
 
     state.gas = null;
     state.activeTab = 'tab1';
-    state.lel = 0;
-    state.isOL = false;
-    state.lelCf = 1.0;
-    state.lelCfName = '甲烷 CH₄ (基準)';
-    state.o2 = 20.9;
-    state.co = 0;
-    state.coOL = false;
-    state.h2s = 0;
-    state.h2sOL = false;
-    state.h2sSuddenDrop = false;
-    state.voc = 0;
-    state.vocOL = false;
-    state.unknownErgProfile = 'auto';
-    state.thresholdMode = 'bureau';
-    state.sourceKnown = true;
-    state.hasFire = false;
-    state.bleveCapKey = '100';
-    state.mapAutoZoom = true;
-    state.mapLocked = true;
-    state.showZoneOverlay = true;
-    state.hazmatChecked = {};
-    state.logs = [];
-    state.notifyLogs = [];
-    state.timerIntervalSec = 600;
-    state.timerRemainSec = 600;
-    state.timerCycle = 1;
-    state.timerAlertEnabled = true;
-    state.caseEnded = false;
-    supportAlertShown = false;
+    state.lel = 0; state.isOL = false; state.lelCf = 1.0; state.lelCfName = '甲烷 CH₄ (基準)';
+    state.o2 = 20.9; state.co = 0; state.coOL = false; state.h2s = 0; state.h2sOL = false; state.h2sSuddenDrop = false; state.voc = 0; state.vocOL = false;
+    state.unknownErgProfile = 'auto'; state.thresholdMode = 'bureau'; state.sourceKnown = true; state.hasFire = false; state.bleveCapKey = '100';
+    state.mapAutoZoom = true; state.mapLocked = true; state.showZoneOverlay = true;
+    state.hazmatChecked = {}; state.logs = []; state.notifyLogs = [];
+    state.timerIntervalSec = 600; state.timerRemainSec = 600; state.timerCycle = 1; state.timerAlertEnabled = true; state.caseEnded = false;
+    supportAlertShown = false; lastSupportTier = 'none';
 
     const setV = (id, v) => { const e = document.getElementById(id); if (e) e.value = v; };
-    setV('lelInput', 0);
-    setV('o2Input', 20.9);
-    setV('coInput', 0);
-    setV('h2sInput', 0);
-    setV('vocInput', 0);
-    setV('distInput', 0);
-    setV('locInput', '');
-    setV('customMin', 10);
-    setV('customSec', 0);
+    setV('lelInput', 0); setV('o2Input', 20.9); setV('coInput', 0); setV('h2sInput', 0); setV('vocInput', 0);
+    setV('distInput', 0); setV('locInput', ''); setV('customMin', 10); setV('customSec', 0);
     const hChk = document.getElementById('h2sSuddenDropCheck'); if (hChk) hChk.checked = false;
     const bChk = document.getElementById('bleveCheck'); if (bChk) bChk.checked = false;
     const oChk = document.getElementById('odorCheck'); if (oChk) oChk.checked = false;
@@ -5149,10 +4912,7 @@
     if (!clearConfirmArmed) {
       clearConfirmArmed = true;
       btn.textContent = '⚠️ 再次點擊確認清空所有案件資料';
-      setTimeout(() => {
-        clearConfirmArmed = false;
-        btn.textContent = '🗑️ 清空資料開始新案件';
-      }, 4000);
+      setTimeout(() => { clearConfirmArmed = false; btn.textContent = '🗑️ 清空資料開始新案件'; }, 4000);
       return;
     }
     clearConfirmArmed = false;
@@ -5160,7 +4920,6 @@
     performCaseReset();
   }
 
-  // ==================== 應用程式初始化（相容 Preview iframe） ====================
   let appInitialized = false;
   function initApp() {
     if (appInitialized) return;
@@ -5170,11 +4929,7 @@
     setTheme(state.theme);
 
     const setV = (id, v) => { const e = document.getElementById(id); if (e) e.value = v; };
-    setV('lelInput', state.lel || 0);
-    setV('o2Input', state.o2);
-    setV('coInput', state.co);
-    setV('h2sInput', state.h2s);
-    setV('vocInput', state.voc);
+    setV('lelInput', state.lel || 0); setV('o2Input', state.o2); setV('coInput', state.co); setV('h2sInput', state.h2s); setV('vocInput', state.voc);
     setV('addrInput', state.address || '新北市中和區景平路');
     setV('customMin', Math.floor(state.timerIntervalSec / 60));
     setV('customSec', state.timerIntervalSec % 60);
@@ -5199,21 +4954,14 @@
     renderLogsAndChart();
     updateTimerUI();
 
-    window.addEventListener('resize', () => {
-      if (state.activeTab === 'tab2') renderErgOverlay();
-    });
+    window.addEventListener('resize', () => { if (state.activeTab === 'tab2') renderErgOverlay(); });
 
-    if (state.gas) {
-      selectGas(state.gas);
-    } else {
-      goStep0();
-    }
+    if (state.gas) selectGas(state.gas);
+    else goStep0();
   }
 
   window.addEventListener('load', initApp);
-  if (document.readyState === 'complete') {
-    initApp();
-  }
+  if (document.readyState === 'complete') initApp();
 </script>
 </body>
 </html>
