@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>瓦斯／天然氣外洩搶救決策輔助系統 v3.5</title>
+  <title>天然氣/瓦斯/未知氣體決策小幫手 v3.5</title>
   <style>
     /* =========================================================
        設計權杖與三種主題（預設：淺亮明色，支援深色戰術／戶外強光）
@@ -1548,13 +1548,43 @@
       .report-inner { border: none; max-width: 100%; }
       body { padding-bottom: 0; background: #fff; color: #000; }
     }
+
+    .dev-footer-bar {
+      width: 100%;
+      max-width: 540px;
+      margin: 8px auto 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .dev-footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    .dev-footer-link:active { transform: scale(0.97); }
   </style>
 </head>
 <body>
   <header class="app-header">
     <div class="header-top">
       <div class="header-title-group">
-        <span class="app-brand">🔥 瓦斯／天然氣搶救決策系統</span>
+        <span class="app-brand">🔥 天然氣/瓦斯/未知氣體決策小幫手</span>
       </div>
       <div class="header-controls">
         <select id="themeSelect" class="mode-select" aria-label="畫面顯示模式" onchange="setTheme(this.value)">
@@ -1667,7 +1697,20 @@
 
     <button type="button" class="gas-choice-card" onclick="selectGas('lpg')">
       <div class="gas-choice-head">
-        <span>🛢️ 桶裝瓦斯（LPG / 混合丙丁烷各約 50%）</span>
+        <span style="display:inline-flex; align-items:center; gap:6px;">
+          <svg viewBox="0 0 40 48" width="24" height="29" aria-label="桶裝瓦斯扁平化圖示" style="flex-shrink:0;">
+            <rect x="11" y="40" width="18" height="5" rx="2" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.2"/>
+            <rect x="7" y="16" width="26" height="26" rx="8" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.3"/>
+            <rect x="10.5" y="19" width="5" height="19" rx="2.5" fill="#93c5fd" opacity="0.8"/>
+            <path d="M27 17 C30 18 32 21 32 24 L32 34 C32 37 30 40 27 41 L27 17 Z" fill="#3b82f6" opacity="0.45"/>
+            <path d="M12 16 L12 8 C12 5 28 5 28 8 L28 16 L25 16 L25 10 C25 8.5 15 8.5 15 10 L15 16 Z" fill="#7dd3fc" stroke="#1d4ed8" stroke-width="1.2" stroke-linejoin="round"/>
+            <ellipse cx="20" cy="16" rx="4" ry="1.6" fill="#1d4ed8"/>
+            <rect x="18" y="10.5" width="4" height="5.5" rx="1" fill="#9a3412"/>
+            <ellipse cx="20" cy="10.5" rx="4.5" ry="1.8" fill="#c2410c" stroke="#7c2d12" stroke-width="0.9"/>
+            <circle cx="20" cy="13.5" r="2.2" fill="#ea580c" stroke="#7c2d12" stroke-width="0.9"/>
+          </svg>
+          <span>桶裝瓦斯（LPG / 混合丙丁烷各約 50%）</span>
+        </span>
         <span style="font-weight:900;">➔</span>
       </div>
       <div class="weight-banner weight-lpg">⬇️ 比空氣重・易沉積低窪（水溝／地下室）</div>
@@ -2432,6 +2475,25 @@
       </div>
     </section>
   </main>
+
+  <footer class="dev-footer-bar no-print" aria-label="開發者聯繫與意見回饋">
+    <a class="dev-footer-link" href="https://www.instagram.com/ntfdlittlema?cnvx=MWhhbnhoNmp6ZXp4dQ==" target="_blank" rel="noopener noreferrer" title="聯繫開發者 Instagram (@ntfdlittlema)">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#e1306c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+      <span>聯繫開發者</span>
+    </a>
+    <a class="dev-footer-link" href="https://rescue-feedback-hub.lovablemockingbird256.chatgpt.site" target="_blank" rel="noopener noreferrer" title="前往系統意見回饋中心">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        <path d="M8 9h8"></path>
+        <path d="M8 13h5"></path>
+      </svg>
+      <span>回饋連結</span>
+    </a>
+  </footer>
 
   <nav id="bottomNav" class="bottom-nav hidden" aria-label="主要功能頁籤">
     <button type="button" class="nav-btn active" data-tab="tab1" onclick="switchTab('tab1')">
@@ -4278,7 +4340,7 @@
   }
 
   function openIRoad() {
-    window.open('https://iroad.ntpc.gov.tw/', '_blank', 'noopener');
+    window.open('https://roadmt.maintenance.ntpc.gov.tw/iROAD/Home/Index?utm_source=chatgpt.com', '_blank', 'noopener');
     showToast('🛠️ 已開啟 iRoad 管線圖台（圖資與實際開挖位置恐有落差，仍以現場偵檢為準）');
   }
 
